@@ -1,0 +1,35 @@
+# Duffy — Raspberry Pi + L298N Rover Board
+#
+# Minimal Linux board for driving 2 brushed DC motors via L298N H-bridge.
+# No onboard sensors — connect an external IMU/compass/baro hat or use
+# headless mode for basic RC control.
+
+env TOOLCHAIN arm-linux-gnueabihf
+
+define CONFIG_HAL_BOARD_SUBTYPE HAL_BOARD_SUBTYPE_LINUX_DUFFY
+
+# ── GPIO ──
+define HAL_LINUX_GPIO_RPI_ENABLED 1
+
+# ── L298N Motor A (left) ──
+define HAL_L298N_MOTOR_A_IN1_PIN  17
+define HAL_L298N_MOTOR_A_IN2_PIN  27
+define HAL_L298N_MOTOR_A_PWM_CHIP 0
+define HAL_L298N_MOTOR_A_PWM_CHAN 0         # GPIO18 = hardware PWM0
+
+# ── L298N Motor B (right) ──
+define HAL_L298N_MOTOR_B_IN1_PIN  22
+define HAL_L298N_MOTOR_B_IN2_PIN  23
+define HAL_L298N_MOTOR_B_PWM_CHIP 0
+define HAL_L298N_MOTOR_B_PWM_CHAN 1         # GPIO13 = hardware PWM1
+
+# ── Sensors ──
+# No onboard IMU/compass/baro. Users add a sensor hat or fly headless.
+define HAL_INS_DEFAULT HAL_INS_NONE
+define HAL_BARO_DEFAULT HAL_BARO_NONE
+define AP_COMPASS_PROBING_ENABLED 1
+
+# ── Storage paths ──
+define HAL_BOARD_LOG_DIRECTORY "/home/pi/ardupilot/logs"
+define HAL_BOARD_TERRAIN_DIRECTORY "/home/pi/ardupilot/terrain"
+define HAL_BOARD_STORAGE_DIRECTORY "/home/pi/ardupilot"

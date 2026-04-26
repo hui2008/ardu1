@@ -1,0 +1,6 @@
+# Duffy board defaults — skid-steer rover with L298N
+FRAME_CLASS 1
+SERVO1_FUNCTION 73
+SERVO3_FUNCTION 74
+MOT_PWM_TYPE 4
+MOT_PWM_FREQ 1000
